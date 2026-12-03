@@ -105,7 +105,8 @@ java -jar target/dynamic-image-generator-1.0.0.jar \
 
 Run `java -jar target/dynamic-image-generator-1.0.0.jar --help` for all options. Quote text and paths containing spaces in your shell. Dimensions and coordinates are in pixels; the default text position is centered.
 
-## Options
+## Options - $ java -jar dynamic-image-generator-1.0.0.jar --font "C:/Windows/Fonts/arial.ttf" --text "Hello" --icon /c/Akm_Pvt/akmBank/akmimg-main/icg.png --icon-x 24 --icon-y 24 --icon-width 96 --output result4.png
+
 
 | Option | Default | Description |
 |---|---:|---|
