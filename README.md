@@ -1,1 +1,92 @@
-# akmimg
+# Dynamic Image Generator
+
+A Java 17 command-line tool that uses FFmpeg to generate customized PNG images. It supports solid HEX backgrounds, centered or positioned text, custom fonts, and an optional PNG overlay.
+
+## Requirements
+
+- Java 17 or newer
+- Maven 3.8+
+- FFmpeg available on `PATH` (or provide its executable with `--ffmpeg`)
+- FFmpeg's `drawtext` filter enabled (standard FFmpeg builds typically include it)
+
+Check FFmpeg with:
+
+```bash
+ffmpeg -version
+ffmpeg -filters | grep drawtext
+```
+
+On Windows, use `findstr drawtext` in place of `grep`.
+
+## Build
+
+```bash
+mvn clean package
+```
+
+This creates `target/dynamic-image-generator-1.0.0.jar`.
+
+## Examples
+
+Generate a simple banner with centered text:
+
+```bash
+java -jar target/dynamic-image-generator-1.0.0.jar \
+  --background '#1E3A8A' \
+  --text 'Welcome to our platform' \
+  --width 700 --height 500 \
+  --output result.png
+```
+
+Add a PNG logo and choose its position and size:
+
+```bash
+java -jar target/dynamic-image-generator-1.0.0.jar \
+  --background '#1E3A8A' \
+  --text 'Welcome to our platform' \
+  --icon logo.png --icon-x 24 --icon-y 24 --icon-width 96 \
+  --width 700 --height 500 \
+  --output output/result.png
+```
+
+Position the text and use a font file:
+
+```bash
+java -jar target/dynamic-image-generator-1.0.0.jar \
+  --text 'Sale ends today!' --text-color '#FFFFFF' --font-size 48 \
+  --font ./fonts/DejaVuSans-Bold.ttf --text-x 40 --text-y 360 \
+  --output sale.png
+```
+
+Run `java -jar target/dynamic-image-generator-1.0.0.jar --help` for all options. Quote text and paths containing spaces in your shell. Dimensions and coordinates are in pixels; the default text position is centered. Icon coordinates default to 20,20 and the icon is not resized unless `--icon-width` is provided.
+
+## Options
+
+| Option | Default | Description |
+|---|---:|---|
+| `--background` | `#1E3A8A` | Background color as `#RRGGBB` or `RRGGBB` |
+| `--text` | required | Text to render (Unicode supported) |
+| `--text-color` | `#FFFFFF` | Text color as `#RRGGBB` or `RRGGBB` |
+| `--width` | `700` | Image width in pixels |
+| `--height` | `500` | Image height in pixels |
+| `--font-size` | `36` | Text size in pixels |
+| `--font` | FFmpeg default | Optional path to a font file |
+| `--text-x` | centered | Text x-coordinate; expression may be negative if text exceeds the image |
+| `--text-y` | centered | Text y-coordinate; expression may be negative if text exceeds the image |
+| `--icon` | none | Optional PNG icon path |
+| `--icon-x` | `20` | Icon x-coordinate |
+| `--icon-y` | `20` | Icon y-coordinate |
+| `--icon-width` | original size | Optional icon width; aspect ratio is preserved |
+| `--output` | required | Output PNG path; parent directories are created |
+| `--ffmpeg` | `ffmpeg` | FFmpeg executable name or path |
+
+## Notes
+
+- This application passes arguments directly to `ProcessBuilder`; it does not invoke a shell.
+- The output is overwritten if it already exists.
+- FFmpeg errors are printed to the console and result in a non-zero exit status.
+- The project includes focused CLI parsing tests. The integration step requires a local FFmpeg installation.
+
+## License
+
+This project is provided without a specified license. Add a license before redistributing it.
