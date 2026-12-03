@@ -29,7 +29,39 @@ ffmpeg -version
 ffmpeg -filters | grep drawtext
 ```
 
-On Windows, use `findstr drawtext` in place of `grep`.
+On Windows, use `findstr drawtext` instead of `grep`.
+
+### Windows Fontconfig setup
+
+Create the Fontconfig configuration once:
+
+```bash
+mkdir -p /c/fontconfig/cache
+
+cat > /c/fontconfig/fonts.conf <<'EOF'
+<?xml version="1.0"?>
+<fontconfig>
+  <dir>C:/Windows/Fonts</dir>
+  <cachedir>C:/fontconfig/cache</cachedir>
+</fontconfig>
+EOF
+```
+
+Set the variables in the current Git Bash session:
+
+```bash
+export FONTCONFIG_PATH='C:/fontconfig'
+export FONTCONFIG_FILE='C:/fontconfig/fonts.conf'
+```
+
+Then run the application:
+
+```bash
+java -jar target/dynamic-image-generator-1.0.0.jar \
+  --font 'C:/Windows/Fonts/arial.ttf' \
+  --text 'Hello' \
+  --output result.png
+```
 
 ## Build
 
@@ -71,7 +103,7 @@ java -jar target/dynamic-image-generator-1.0.0.jar \
   --output sale.png
 ```
 
-Run `java -jar target/dynamic-image-generator-1.0.0.jar --help` for all options. Quote text and paths containing spaces in your shell. Dimensions and coordinates are in pixels; the default text position is centered. Icon coordinates default to 20,20 and the icon is not resized unless `--icon-width` is provided.
+Run `java -jar target/dynamic-image-generator-1.0.0.jar --help` for all options. Quote text and paths containing spaces in your shell. Dimensions and coordinates are in pixels; the default text position is centered.
 
 ## Options
 
