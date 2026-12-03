@@ -2,6 +2,19 @@
 
 A Java 17 command-line tool that uses FFmpeg to generate customized PNG images. It supports solid HEX backgrounds, centered or positioned text, custom fonts, and an optional PNG overlay.
 
+## Repository Details
+
+| Field | Value |
+|---|---|
+| Repository | [akashm199/akmimg](https://github.com/akashm199/akmimg) |
+| Repository ID | `1482151021` |
+| Owner | [akashm199](https://github.com/akashm199) |
+| URL | https://github.com/akashm199/akmimg |
+| Visibility | Public |
+| Default branch | `main` |
+| Primary language | Java |
+| Language composition | Java: 13,930 bytes |
+
 ## Requirements
 
 - Java 17 or newer
